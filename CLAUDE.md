@@ -65,6 +65,11 @@ appearing in the available-skills listing, that's this caveat surfacing; the fix
 to launch Claude Code from the shared `Theos-Bros` workspace root, or to mirror this
 `.claude/skills/` folder into `theos-registry` as well.
 
+## Tool selection
+
+When a task can be done via either an MCP tool or an equivalent CLI (e.g. the Supabase CLI vs.
+Supabase MCP tools), prefer the CLI whenever it's available and set up in the environment.
+
 ## Asking questions
 
 When asking the user to choose between options (`AskUserQuestion` or otherwise), always mark
