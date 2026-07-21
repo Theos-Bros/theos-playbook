@@ -55,6 +55,10 @@ doesn't rely purely on this file being read and remembered:
   based on what the current one deliberately deferred.
 - **new-doc-scaffolder** — generates a new TFS-compliant capability/milestone/tracer-bullet
   doc with pre-filled frontmatter and the standard section skeleton.
+- **resume** — run this at the start of a session picking up prior work (e.g. "let's continue
+  where we left off," a fresh context window after previous Registry/residoro work). Re-derives
+  status from memory + the Registry + residoro's git history rather than trusting a stale
+  recollection, then reports before doing anything else.
 
 **Known caveat:** project-scoped skills are typically discovered relative to a session's
 working directory. These live in `theos-playbook/.claude/skills/`, so they're only
