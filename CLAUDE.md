@@ -42,6 +42,29 @@ that's `../theos-registry`; later, possibly a product-specific registry too):
   don't silently skip it or invent the file — note the dangling reference inline where it's
   used.
 
+## Skills
+
+The workflow above is also encoded as invokable skills under `.claude/skills/`, so it
+doesn't rely purely on this file being read and remembered:
+
+- **registry-index** — builds/refreshes `theos-registry/theos-registry/registry/INDEX.md`,
+  a frontmatter-only index of every Registry doc. Run before starting Registry work and
+  after any doc is added/edited/removed.
+- **tracer-bullet-loop** — verifies a tracer bullet is actually finished (Context section,
+  inline schema/API spec, `status: active`), then helps decide and scaffold the next one
+  based on what the current one deliberately deferred.
+- **new-doc-scaffolder** — generates a new TFS-compliant capability/milestone/tracer-bullet
+  doc with pre-filled frontmatter and the standard section skeleton.
+
+**Known caveat:** project-scoped skills are typically discovered relative to a session's
+working directory. These live in `theos-playbook/.claude/skills/`, so they're only
+guaranteed to be picked up automatically in a session whose working directory is
+`theos-playbook` or a parent of it. If a session's working directory is `theos-registry` (as
+is common — that's where the day-to-day tracer-bullet work happens) and these skills aren't
+appearing in the available-skills listing, that's this caveat surfacing; the fix is either
+to launch Claude Code from the shared `Theos-Bros` workspace root, or to mirror this
+`.claude/skills/` folder into `theos-registry` as well.
+
 ## Asking questions
 
 When asking the user to choose between options (`AskUserQuestion` or otherwise), always mark
