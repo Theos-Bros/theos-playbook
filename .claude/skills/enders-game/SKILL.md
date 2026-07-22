@@ -1,6 +1,6 @@
 ---
 name: enders-game
-description: End-of-session checkpoint for the Theos workspace, triggered by the literal phrase "enders game". Double-checks every repo (theos-playbook, theos-registry, residoro) for uncommitted or unpushed work, sanity-checks that memory isn't pointing at stale facts, and makes sure anything learned this session that matters to a tracer bullet is captured in that tracer bullet's own doc — not memory — before the session ends. Reports findings and asks before committing or pushing anything.
+description: End-of-session checkpoint for the Theos workspace, triggered by the literal phrase "enders game". Double-checks every repo (theos-playbook, theos-registry, residoro) for uncommitted or unpushed work, sanity-checks that memory isn't pointing at stale facts, makes sure anything learned this session that matters to a tracer bullet is captured in that tracer bullet's own doc — not memory — before the session ends, and tears down any dev servers or claude-in-chrome tabs left running from this session's testing. Reports findings and asks before committing or pushing anything.
 ---
 
 ## What this does
@@ -57,10 +57,25 @@ action that changes repo state.
    scrutiny `tracer-bullet-loop` applies before scaffolding the next one. Flag (don't
    silently fix) anything vague, contradictory, or missing a concrete next step.
 
-7. **Final report.** A concise summary: per-repo commit/push status, any tracer bullet docs
-   updated or newly scaffolded, any memory staleness flags, and any tracer bullets flagged as
-   unclear. Then ask what to do about anything still outstanding (commit? push? which repos?)
-   — don't act on the outstanding items until the user confirms.
+7. **Tear down anything left running for this session.** Unlike git state, this is local and
+   fully reversible (a server restarts, a tab reopens), so do it directly — no need to ask
+   first, unlike commit/push:
+   - Stop any dev servers started during the session (e.g. residoro's backend on port 4000,
+     frontend on port 5173) — check with `lsof -i :<port> -sTCP:LISTEN` and kill the process if
+     one is running and was started for this session's testing, not something the user was
+     already running before you got here.
+   - Close any tabs the `claude-in-chrome` extension opened for this session's verification
+     work, and let its tab group tear down — call `tabs_context_mcp` to see what's open, close
+     each tab in the group with `tabs_close_mcp`. Closing the group's last tab auto-removes the
+     group (confirm with another `tabs_context_mcp` call — "No tab group exists" means it's
+     gone). Don't touch tabs/windows the user had open before this session that aren't part of
+     the MCP tab group.
+
+8. **Final report.** A concise summary: per-repo commit/push status, any tracer bullet docs
+   updated or newly scaffolded, any memory staleness flags, any tracer bullets flagged as
+   unclear, and confirmation that servers/tabs from this session were torn down. Then ask what
+   to do about anything still outstanding (commit? push? which repos?) — don't act on the
+   outstanding items until the user confirms.
 
 ## Do not
 
