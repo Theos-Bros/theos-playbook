@@ -12,9 +12,11 @@ downstream, each product's own repo (e.g. `residoro`, THE CODE).
 - `docs/02-Theos-Engineering-Principles.md` — the 5 engineering principles
 - `docs/05-Claude-Onboarding-Guide.md` — context-budget-aware collaboration guide (how to
   paste frontmatter vs. full docs, when to let Claude ask for more)
-- (future) Learning docs (`learn-*`, per Principle 5) — reusable patterns extracted after a
-  tracer bullet ships, filed here rather than in the Registry since they're methodology, not
-  a specific capability
+- Learning docs (`learn-*`, per Principle 5) — reusable patterns extracted after a tracer
+  bullet ships, filed here rather than in the Registry since they're methodology, not a
+  specific capability. First one: `docs/learn-delegated-permissions-rls-001.md` (enforce
+  per-user delegated permissions via Row-Level Security, not an app-check-then-privileged-write
+  bypass — extracted from `tb-brokerage-permissions-delegation-001`).
 
 ## The tracer-bullet-first workflow
 
