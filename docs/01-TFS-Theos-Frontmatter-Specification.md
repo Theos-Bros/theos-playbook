@@ -65,15 +65,24 @@ ai_load_priority: high
 ```
 
 ### Milestone Documents
+
+Milestones are opportunistic, not mandatory. Capabilities and tracer bullets are sufficient on
+their own for most work — write a milestone doc only when a real cross-cutting checkpoint
+justifies one (e.g. a piece of infrastructure that multiple capabilities depend on and must
+exist before their tracer bullets can proceed), not as a template filled in once per capability.
+A capability's `relationships` field should never reference a `mil-*` id that has no
+corresponding file — either the milestone doc gets written, or the reference doesn't get added.
+
 ```yaml
 id: mil-[capability-code]-001
 type: milestone
 title: [Milestone Name]
 description: [What gets delivered at this checkpoint]
-purpose: [Why this milestone exists in this capability]
+purpose: [Why this milestone exists — and why it's cross-cutting enough to need its own doc
+  rather than living inside one capability]
 status: draft
 product: residoro
-relationships: [parent-capability-id, tracer-bullet-ids]
+relationships: [parent-capability-id(s), tracer-bullet-ids]
 semantic_scope: [What comes after this milestone]
 retrieval_hints: [specific feature areas]
 ai_load_priority: medium
