@@ -61,6 +61,10 @@ doesn't rely purely on this file being read and remembered:
   where we left off," a fresh context window after previous Registry/residoro work). Re-derives
   status from memory + the Registry + residoro's git history rather than trusting a stale
   recollection, then reports before doing anything else.
+- **kagebunshin** — the deliberate exception to "one tracer bullet at a time": screens the
+  draft-TB/backlog pool for tracer bullets with genuinely non-overlapping footprints, lets the
+  user pick a batch, then dispatches one sub-agent per pick in its own residoro git worktree so
+  several small, independent tracer bullets can run in parallel instead of sequentially.
 
 **Known caveat:** project-scoped skills are typically discovered relative to a session's
 working directory. These live in `theos-playbook/.claude/skills/`, so they're only
